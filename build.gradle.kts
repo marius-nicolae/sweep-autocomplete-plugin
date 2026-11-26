@@ -51,15 +51,15 @@ tasks {
         sourceCompatibility = "21"
         targetCompatibility = "21"
     }
-    withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile> {
-        kotlinOptions.jvmTarget = "21"
+    kotlin {
+        jvmToolchain(21)
     }
 
     patchPluginXml {
         sinceBuild.set("251")
         // Unlimited compatibility: explicitly remove until-build (otherwise
         // the value from the source plugin.xml would be kept).
-        untilBuild = provider { null as String? }
+        untilBuild = provider { null }
     }
 
     signPlugin {
